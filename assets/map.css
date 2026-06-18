@@ -1,0 +1,99 @@
+/* ============================================================================
+   map.html 専用スタイル（観察者の整理盤＝相関図）。lab.css の後に読む。
+   ============================================================================ */
+.mapwrap{max-width:1040px;margin:0 auto;padding:var(--space-5) var(--space-4) var(--space-6);}
+.mapwrap .kicker{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.14em;color:var(--ink-meta);text-transform:uppercase;}
+.mapwrap h1{font-family:var(--font-serif);font-weight:400;font-size:1.6rem;margin:var(--space-2) 0 var(--space-2);}
+.mapwrap .note{font-family:var(--font-serif);font-style:italic;color:var(--ink-meta);font-size:0.98rem;margin:0 0 var(--space-5);}
+
+/* 相関図ボード */
+.board{border:var(--border-thin);background:var(--surface-panel);padding:var(--space-3);overflow-x:auto;}
+.board svg{display:block;width:100%;height:auto;min-width:680px;}
+.medge{stroke:var(--line-strong);stroke-width:1.4;fill:none;}
+.medge.unknown{stroke:var(--ink-faint);stroke-dasharray:3 4;opacity:.6;}
+.lbg{fill:var(--surface-panel);}
+.melabel{font-family:var(--font-mono);font-size:11px;fill:var(--ink-meta);letter-spacing:0.02em;}
+.melabel.unknown{fill:var(--ink-faint);}
+.mnode rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2;}
+.mnode.target rect{stroke:var(--ink-red);}
+.mnode.unknown rect{fill:var(--surface-inset);stroke:var(--ink-faint);stroke-dasharray:3 4;}
+.mnode .nt{font-family:var(--font-body);font-size:13px;fill:var(--ink);}
+.mnode .ns{font-family:var(--font-mono);font-size:10px;fill:var(--ink-meta);letter-spacing:0.03em;}
+.mnode.unknown .nt{fill:var(--ink-faint);}
+.mnode.link{cursor:pointer;}
+.mnode.link rect{stroke:var(--teal-mono);}
+.mnode.link .nt{fill:var(--teal-mono);}
+.mnode .pin{font-family:var(--font-mono);font-size:9px;fill:var(--teal-mono);}
+.mnode.link:hover rect{fill:var(--surface-inset);}
+.mnode.link:focus{outline:none;} .mnode.link:focus rect{stroke:var(--ink-red);stroke-width:1.8;}
+
+/* 断片クラウド（ノードをタップすると雲のように展開する偵察メモ） */
+.cloud{border:var(--border-thin);border-top:3px solid var(--teal-mono);background:var(--surface);padding:var(--space-4);margin-top:var(--space-3);animation:cl-in .35s ease;}
+@keyframes cl-in{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.cl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);}
+.cl-kicker{font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-meta);}
+.cl-title{font-family:var(--font-serif);font-weight:400;font-size:1.25rem;margin:var(--space-1) 0 0;}
+.cl-x{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-meta);background:var(--surface-panel);border:var(--border-thin);border-radius:var(--radius-soft);padding:4px 10px;cursor:pointer;white-space:nowrap;}
+.cl-x:hover{color:var(--ink-red);border-color:var(--line-strong);}
+/* 雲＝大小の断片カードが流れるように散る */
+.cl-frags{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4);}
+.frag{flex:1 1 240px;max-width:340px;border:var(--border-thin);background:var(--surface-panel);border-radius:var(--radius-card);padding:var(--space-3) var(--space-4);border-left:3px solid var(--line-strong);}
+.frag .fv{font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.08em;color:var(--ink-meta);}
+.frag .fi{font-size:0.92rem;color:var(--ink);margin:var(--space-2) 0 var(--space-2);line-height:1.7;}
+.frag .fn{font-family:var(--font-serif);font-style:italic;font-size:0.9rem;color:var(--ink-meta);margin:0;line-height:1.8;}
+.frag.v-none{border-left-color:var(--ink-faint);opacity:.78;}
+.frag.v-low{border-left-color:var(--line-strong);}
+.frag.v-mid{border-left-color:var(--ink-meta);}
+.frag.v-high{border-left-color:var(--teal-mono);}
+.frag.v-high .fv{color:var(--teal-mono);}
+.frag.v-top{border-left-color:var(--ink-red);background:var(--surface-inset);}
+.frag.v-top .fv{color:var(--ink-red);}
+.frag.locked{border-left-style:dashed;border-left-color:var(--ink-faint);background:var(--surface-inset);}
+.frag.locked .fv{color:var(--ink-faint);}
+.frag.locked .fn{color:var(--ink-faint);}
+
+/* lead：常時表示の伏線コメント（最重要への布石。盤面の最上段に幅いっぱい） */
+.frag.lead{flex:1 1 100%;max-width:none;border-left:3px solid var(--teal-mono);background:var(--surface-inset);}
+.frag.lead .fv{color:var(--teal-mono);}
+.frag.lead .fn{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--ink);margin-top:var(--space-2);}
+
+/* クイズで解放（時限の代わり）。逆境＝間違えると一時閉鎖 */
+.cl-quiz{flex:1 1 100%;border:var(--border-thin);border-left:3px solid var(--ink-red);background:var(--surface-panel);padding:var(--space-3) var(--space-4);}
+.cl-quiz .q{font-family:var(--font-serif);font-size:1.02rem;color:var(--ink);margin:0 0 var(--space-3);line-height:1.7;}
+.cl-quiz .row{display:flex;gap:var(--space-2);flex-wrap:wrap;}
+.cl-quiz input{flex:1;min-width:200px;font-family:var(--font-mono);font-size:0.9rem;padding:8px 10px;border:var(--border-mid);background:var(--surface);color:var(--ink);border-radius:var(--radius-soft);}
+.cl-quiz .res{font-family:var(--font-mono);font-size:0.8rem;min-height:1.1em;margin:var(--space-2) 0 0;color:var(--ink-red);}
+.cl-warn{font-family:var(--font-serif);font-style:italic;font-size:0.84rem;color:var(--ink-meta);margin:var(--space-3) 0 0;line-height:1.75;border-top:var(--border-thin);padding-top:var(--space-2);}
+.cl-warn b{font-style:normal;color:var(--ink-red);}
+.cl-lock{flex:1 1 100%;border:var(--border-thin);border-left:3px solid var(--ink-red);background:var(--surface-inset);padding:var(--space-4);}
+.cl-lock .q{font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-red);letter-spacing:0.06em;margin:0 0 var(--space-2);}
+.cl-lock .count{font-family:var(--font-mono);font-size:1.4rem;color:var(--ink);letter-spacing:0.06em;}
+.cl-lock .note2{font-family:var(--font-serif);font-style:italic;color:var(--ink-meta);margin:var(--space-3) 0 0;}
+.cl-solved{flex:1 1 100%;font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.08em;color:var(--teal-mono);}
+
+.cl-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4);margin-top:var(--space-4);border-top:var(--border-thin);padding-top:var(--space-3);}
+.cl-open{font-family:var(--font-mono);font-size:0.78rem;color:var(--teal-mono);text-decoration:underline;text-underline-offset:2px;word-break:break-all;}
+.cl-open:hover{color:var(--ink-red);}
+.cl-demo{font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-faint);cursor:pointer;text-decoration:underline;margin-left:auto;}
+
+/* ツール一覧（クリックできる導線） */
+.tools-h{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-meta);margin:var(--space-6) 0 var(--space-3);}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3);}
+.toolcard{border:var(--border-thin);background:var(--surface);padding:var(--space-3) var(--space-4);text-decoration:none;color:inherit;display:block;}
+.toolcard:hover{border-color:var(--teal-mono);}
+.toolcard.locked{background:var(--surface-inset);border-style:dashed;border-color:var(--ink-faint);cursor:not-allowed;}
+.toolcard .tc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);}
+.toolcard .tc-name{font-family:var(--font-body);font-size:0.98rem;color:var(--ink);}
+.toolcard.locked .tc-name{color:var(--ink-faint);}
+.toolcard.link .tc-name{color:var(--teal-mono);}
+.toolcard .tc-judge{font-family:var(--font-mono);font-size:0.66rem;color:var(--teal-mono);letter-spacing:0.04em;white-space:nowrap;}
+.toolcard.locked .tc-judge{color:var(--ink-faint);}
+.toolcard .tc-desc{font-size:0.84rem;color:var(--ink-meta);margin-top:var(--space-2);line-height:1.6;}
+.toolcard .tc-tri{margin-top:var(--space-2);}
+.toolcard .tc-tri .tri-k{margin-top:var(--space-3);}
+.toolcard .tc-tri .tri-v{font-size:0.85rem;}
+.toolcard .tc-url{font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-faint);margin-top:var(--space-3);word-break:break-all;}
+
+.map-foot{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-meta);margin-top:var(--space-5);display:flex;gap:var(--space-4);}
+.map-foot a{color:var(--ink-meta);}
+.map-foot a:hover{color:var(--ink-red);}

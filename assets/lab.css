@@ -1,0 +1,177 @@
+/* ============================================================================
+   LAB-NOTEBOOK 共通スタイル（vol.2025-Q1）
+   冷たい・臨床的・メモアプリ。手書き/絵文字/グラデ/影/傾き禁止（黒塗りのみ -0.3deg）。
+   ============================================================================ */
+:root{
+  --surface:hsl(210,8%,95%); --surface-panel:hsl(210,6%,91%); --surface-inset:hsl(210,10%,88%);
+  --ink:hsl(220,12%,15%); --ink-meta:hsl(220,8%,50%); --ink-faint:hsl(220,6%,65%);
+  --line:hsl(210,10%,75%); --line-strong:hsl(210,12%,55%);
+  --ink-red:hsl(0,55%,38%); --teal-mono:hsl(195,35%,30%); --redact:hsl(0,0%,10%);
+  --font-body:"Inter","Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","IBM Plex Mono","Noto Sans Mono",ui-monospace,monospace;
+  --font-serif:"Noto Serif JP","Source Serif Pro",Georgia,serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:20px; --space-5:32px; --space-6:52px; --space-7:84px;
+  --log-indent:24px; --radius-soft:3px; --radius-card:4px;
+  --border-thin:1px solid var(--line); --border-mid:1px solid var(--line-strong);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;letter-spacing:0.02em;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+::selection{background:hsl(0,55%,38%,.18);}
+:focus-visible{outline:1px solid var(--ink-red);outline-offset:2px;}
+
+/* header / footer */
+.lab-header{font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-meta);letter-spacing:0.05em;
+  padding:var(--space-3) var(--space-4);border-bottom:var(--border-thin);display:flex;gap:var(--space-2);align-items:center;background:var(--surface-panel);}
+.lab-header .sep{color:var(--ink-faint);}
+.lab-header .vol{color:var(--ink);}
+.lab-header a{text-decoration:none;}
+.lab-header .status{margin-left:auto;font-size:0.72rem;display:flex;gap:6px;align-items:center;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink-red);display:inline-block;animation:blink 2s steps(1) infinite;}
+@keyframes blink{0%,50%{opacity:1;}51%,100%{opacity:.25;}}
+.lab-footer{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-meta);letter-spacing:0.05em;
+  padding:var(--space-3) var(--space-4);border-top:var(--border-thin);display:flex;gap:var(--space-4);background:var(--surface-panel);flex-wrap:wrap;}
+
+/* layout (play) */
+.layout{display:grid;grid-template-columns:220px 1fr 210px;min-height:calc(100vh - 92px);}
+.filetree{border-right:var(--border-thin);padding:var(--space-4) var(--space-3);background:var(--surface-panel);}
+.timeline{padding:var(--space-5) var(--space-6);max-width:780px;}
+.rail{border-left:var(--border-thin);padding:var(--space-4) var(--space-3);background:var(--surface-panel);}
+
+/* filetree */
+.tree-h,.rail-h{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.12em;color:var(--ink-meta);text-transform:uppercase;margin:0 0 var(--space-3);}
+.node{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:0.82rem;color:var(--ink);
+  padding:var(--space-2);border:1px solid transparent;cursor:pointer;user-select:none;}
+.node:hover{background:var(--surface-inset);}
+.node.active{border-color:var(--line-strong);background:var(--surface);}
+.node.locked{color:var(--ink-faint);cursor:not-allowed;}
+.node .lk{width:14px;height:14px;flex:0 0 14px;stroke:currentColor;fill:none;stroke-width:1.3;}
+.node .code{color:var(--ink-meta);}
+.node.solved .ttl{color:var(--ink-meta);}
+.node .ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tree-meta{font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-faint);margin-top:var(--space-4);line-height:1.6;border-top:var(--border-thin);padding-top:var(--space-3);}
+
+/* mission board（最終目標＋目の前の目標。ステップでクリアする感覚） */
+.mission{border:var(--border-thin);border-left:3px solid var(--teal-mono);background:var(--surface-panel);padding:var(--space-3) var(--space-4) var(--space-2);margin-bottom:var(--space-5);}
+.mission .mrow{display:flex;gap:var(--space-3);align-items:baseline;padding:3px 0;}
+.mission .ml{font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-meta);flex:0 0 92px;}
+.mission .mg{font-size:0.95rem;color:var(--ink-meta);line-height:1.6;}
+.mission .mrow.now .mg{color:var(--teal-mono);font-weight:500;}
+.mission .msector{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink);margin-top:var(--space-2);border-top:var(--border-thin);padding-top:var(--space-2);display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;}
+.mission .mcount{color:var(--ink-faint);letter-spacing:0.08em;}
+
+/* 三点解説（用途／仕組み／攻撃利用）— チュートリアルと道具一覧で共用 */
+.tricard{border:var(--border-thin);background:var(--surface-panel);padding:var(--space-3) var(--space-4);margin:var(--space-3) 0;}
+.tricard .tri-name{font-family:var(--font-body);font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:var(--space-2);}
+.tri-k{font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-mono);margin-top:var(--space-2);}
+.tri-v{font-size:0.9rem;color:var(--ink);line-height:1.7;margin:2px 0;}
+
+/* stage */
+.stage-tag{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-meta);letter-spacing:0.06em;margin-bottom:var(--space-2);}
+.stage-h{font-family:var(--font-serif);font-size:1.5rem;font-weight:400;margin:0 0 var(--space-2);letter-spacing:0.01em;}
+.tags{display:flex;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-2) 0 var(--space-5);}
+.tag{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-meta);padding:2px 8px;border:var(--border-thin);border-radius:var(--radius-soft);background:var(--surface-panel);}
+
+.narrative{font-family:var(--font-serif);font-size:1.04rem;line-height:1.9;padding:var(--space-4) var(--space-5);
+  border-left:2px solid var(--line-strong);margin:var(--space-5) 0;}
+.narrative p{margin:var(--space-3) 0;}
+.narrative .notice{color:var(--ink-red);font-weight:500;}
+.narrative .indent{padding-left:var(--log-indent);color:var(--ink-meta);}
+
+/* 手順ボックス（手を動かす余白）— 地の文の下に置く実践指示 */
+.step{border:var(--border-thin);background:var(--surface-inset);padding:var(--space-3) var(--space-4);margin:var(--space-3) 0;}
+.step .lab{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;color:var(--teal-mono);margin-bottom:var(--space-1);display:flex;align-items:center;gap:6px;}
+.step .lab::before{content:"";width:0;height:0;border-left:6px solid var(--teal-mono);border-top:4px solid transparent;border-bottom:4px solid transparent;display:inline-block;}
+.step .do{font-family:var(--font-body);font-size:0.95rem;color:var(--ink);line-height:1.7;}
+
+/* log（観察ログ＝段階ヒント） */
+.log-entry{display:grid;grid-template-columns:84px 1fr;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:var(--border-thin);align-items:baseline;}
+.log-entry .time{font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-meta);letter-spacing:0.05em;}
+.log-entry .body{line-height:1.8;}
+.log-entry .body.meta{font-family:var(--font-serif);font-style:italic;color:var(--ink-meta);}
+.log-entry.indent{padding-left:var(--log-indent);}
+.log-entry.enter{animation:fade .5s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(2px);}to{opacity:1;transform:none;}}
+
+.redact{background:var(--redact);color:transparent;user-select:none;padding:0 5px;transform:rotate(-0.3deg);display:inline-block;}
+.ink-note{color:var(--ink-red);font-family:var(--font-serif);font-style:italic;font-size:0.92rem;padding-left:var(--space-3);border-left:2px solid var(--ink-red);margin:var(--space-4) 0;}
+
+.evidence{margin:var(--space-5) 0;border:var(--border-thin);background:var(--surface-inset);padding:var(--space-3);position:relative;}
+.evidence .label{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-meta);letter-spacing:0.1em;margin-bottom:var(--space-2);}
+.evidence pre{font-family:var(--font-mono);color:var(--teal-mono);background:transparent;margin:0;font-size:0.86rem;white-space:pre-wrap;word-break:break-all;}
+.evidence .copy{position:absolute;top:var(--space-2);right:var(--space-2);font-size:0.7rem;font-family:var(--font-mono);background:var(--surface);border:var(--border-thin);color:var(--ink-meta);padding:2px 8px;cursor:pointer;border-radius:var(--radius-soft);}
+.evidence .copy:hover{color:var(--ink-red);border-color:var(--line-strong);}
+
+.btn{font-family:var(--font-mono);font-size:0.8rem;color:var(--ink);background:var(--surface);border:var(--border-mid);
+  padding:7px 14px;cursor:pointer;border-radius:var(--radius-soft);letter-spacing:0.03em;}
+.btn:hover{background:var(--surface-inset);}
+.btn:disabled{color:var(--ink-faint);border-color:var(--line);cursor:not-allowed;background:var(--surface-panel);}
+
+.section-rule{border:0;border-top:var(--border-thin);margin:var(--space-6) 0 var(--space-4);}
+.sub-h{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-meta);margin:0 0 var(--space-3);}
+
+/* flag gate */
+.gate{border:var(--border-thin);background:var(--surface-panel);padding:var(--space-4);margin-top:var(--space-4);}
+.gate .row{display:flex;gap:var(--space-2);margin-top:var(--space-2);flex-wrap:wrap;}
+.gate input{flex:1;min-width:220px;font-family:var(--font-mono);font-size:0.85rem;padding:8px 10px;border:var(--border-mid);background:var(--surface);color:var(--ink);border-radius:var(--radius-soft);}
+.gate .res{font-family:var(--font-mono);font-size:0.78rem;margin-top:var(--space-2);min-height:1.1em;color:var(--ink-red);}
+
+/* フラグ取得時の賞賛（別人のように温かい＝言葉で。色は teal アクセントのみ） */
+.praise{border:var(--border-thin);border-top:3px solid var(--teal-mono);background:var(--surface);padding:var(--space-5);margin-top:var(--space-4);
+  font-family:var(--font-serif);font-size:1.08rem;line-height:1.95;color:var(--ink);animation:warm .8s ease;}
+.praise p{margin:var(--space-2) 0;}
+.praise .tag-got{font-family:var(--font-mono);font-size:0.78rem;color:var(--teal-mono);letter-spacing:0.05em;margin-bottom:var(--space-2);}
+.praise .cheer{font-size:1.2rem;color:var(--ink);margin:0 0 var(--space-2);}
+.praise .next{color:var(--ink-meta);font-size:0.98rem;}
+.step code,.step kbd{font-family:var(--font-mono);font-size:0.85em;background:var(--surface-panel);border:var(--border-thin);border-radius:var(--radius-soft);padding:0 5px;color:var(--teal-mono);}
+/* 実ツールへのリンク（Wayback Machine 等）— 踏める導線 */
+.step a,.narrative a,.do a{color:var(--teal-mono);text-decoration:underline;text-underline-offset:2px;}
+.step a:hover,.narrative a:hover,.do a:hover{color:var(--ink-red);}
+.step a code{color:inherit;}
+@keyframes warm{from{opacity:0;}to{opacity:1;}}
+
+/* release */
+.release{border:var(--border-thin);border-left:2px solid var(--line-strong);background:var(--surface);padding:var(--space-4);margin-top:var(--space-4);}
+.release .lead{margin:0 0 var(--space-2);font-family:var(--font-serif);font-style:italic;color:var(--ink-meta);}
+.release .count{font-family:var(--font-mono);font-size:1.4rem;color:var(--ink);letter-spacing:0.06em;}
+.release .demo{font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-faint);cursor:pointer;text-decoration:underline;margin-left:var(--space-3);}
+.video-ph{margin-top:var(--space-3);border:var(--border-mid);background:hsl(220,12%,12%);color:hsl(210,8%,72%);
+  aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:var(--font-mono);font-size:0.78rem;text-align:center;}
+.video-ph .pl{width:38px;height:38px;border:1px solid hsl(210,8%,55%);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.video-ph .pl::before{content:"";border-left:9px solid hsl(210,8%,72%);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px;}
+
+/* rail */
+.backlink{display:block;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-meta);padding:var(--space-2) 0;cursor:pointer;}
+.backlink:hover{color:var(--ink-red);}
+.backlink.disabled{color:var(--ink-faint);cursor:not-allowed;}
+.progress{margin-top:var(--space-5);border-top:var(--border-thin);padding-top:var(--space-3);}
+.pbar{height:3px;background:var(--surface-inset);margin-top:var(--space-2);}
+.pbar i{display:block;height:3px;background:var(--line-strong);width:0;transition:width .4s;}
+.pmeta{font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-faint);margin-top:var(--space-2);line-height:1.6;}
+
+.term{border-bottom:1px dotted var(--ink-faint);cursor:help;}
+
+/* start / tutorial（中央寄せの導入。play とは別レイアウト） */
+.intro{max-width:680px;margin:0 auto;padding:var(--space-7) var(--space-4) var(--space-6);}
+.intro .kicker{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.18em;color:var(--ink-meta);text-transform:uppercase;}
+.intro h1{font-family:var(--font-serif);font-weight:400;font-size:2rem;letter-spacing:0.02em;margin:var(--space-3) 0 var(--space-4);}
+.intro .lede{font-family:var(--font-serif);font-size:1.08rem;line-height:1.95;color:var(--ink);}
+.intro .lede p{margin:var(--space-3) 0;}
+.cta{display:flex;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap;}
+.cta .btn{padding:11px 22px;font-size:0.86rem;}
+.cta .btn.primary{border-color:var(--teal-mono);color:var(--teal-mono);}
+.steps-list{counter-reset:s;list-style:none;padding:0;margin:var(--space-4) 0;}
+.steps-list li{counter-increment:s;border:var(--border-thin);background:var(--surface-panel);padding:var(--space-3) var(--space-4);margin:var(--space-2) 0;position:relative;padding-left:var(--space-6);}
+.steps-list li::before{content:counter(s,decimal-leading-zero);position:absolute;left:var(--space-4);font-family:var(--font-mono);color:var(--ink-meta);font-size:0.85rem;}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .filetree{border-right:0;border-bottom:var(--border-thin);}
+  .rail{border-left:0;border-top:var(--border-thin);}
+  .timeline{padding:var(--space-5) var(--space-4);}
+  .intro{padding-top:var(--space-6);}
+}
+@media (prefers-reduced-motion:reduce){
+  .dot{animation:none;} .log-entry.enter{animation:none;} .pbar i{transition:none;} .praise{animation:none;}
+}

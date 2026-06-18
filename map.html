@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lab.notebook / map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Noto+Serif+JP&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+
+<header class="lab-header">
+  <a href="index.html">lab.notebook</a><span class="sep">/</span>
+  <span>private</span><span class="sep">/</span>
+  <span class="vol">vol.2025-Q1</span><span class="sep">/</span>
+  <span>map</span>
+  <span class="status"><span class="dot" aria-hidden="true"></span> auto-saved</span>
+</header>
+
+<div class="mapwrap">
+  <p class="kicker">observer&#39;s board — 整理用</p>
+  <h1>相関図：いま分かっていること</h1>
+  <p class="note">偵察で拾った断片を、あなたはこの盤面に書き留めていく。確かめるたび、███ が一つずつ言葉になる。ノードをタップすると、その断片が雲のように広がる。</p>
+
+  <div class="board" id="board"></div>
+
+  <section class="cloud" id="cloud" hidden></section>
+
+  <p class="tools-h">使えるかもしれない道具</p>
+  <div class="tools" id="tools"></div>
+
+  <div class="map-foot">
+    <a href="play.html">← 観察へ戻る</a>
+    <a href="index.html">スタートへ</a>
+  </div>
+</div>
+
+<footer class="lab-footer">
+  <span>last edit: 02:51:08</span>
+  <span>nodes: 8</span>
+  <span>rev. 0003</span>
+  <span style="margin-left:auto">status: <span class="dot" aria-hidden="true" style="vertical-align:middle"></span> auto-saved</span>
+</footer>
+
+<script src="assets/map.js"></script>
+</body>
+</html>
